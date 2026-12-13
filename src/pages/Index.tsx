@@ -143,19 +143,6 @@ const Index = () => {
 
   const displayedJobs = (jobs.length > 0 ? jobs : previewJobs).slice(0, 3);
 
-  const handleSearchAction = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (user) {
-      const trimmed = searchText.trim();
-      const destination = activeTab === 'placements' ? '/placements' : '/events';
-      navigate(
-        trimmed ? `${destination}?q=${encodeURIComponent(trimmed)}` : destination
-      );
-      return;
-    }
-    navigate('/auth');
-  };
-
   const scrollToOverview = () => {
     document
       .getElementById('campus-overview')
@@ -203,13 +190,13 @@ const Index = () => {
                     className="rounded-xl px-3.5 text-[#0B193D] hover:bg-[#6D28D9]/10 hover:text-[#5B21B6] sm:px-4"
                     asChild
                   >
-                    <Link to="/auth">Sign In</Link>
+                    <Link to="/auth" className="whitespace-nowrap">Sign In</Link>
                   </Button>
                   <Button
-                    className="rounded-xl bg-gradient-to-r from-[#0B193D] to-[#6D28D9] px-4 text-white shadow-md transition-all hover:opacity-95 sm:px-5"
+                    className="shrink-0 rounded-xl bg-gradient-to-r from-[#0B193D] to-[#6D28D9] px-3.5 text-white shadow-md transition-all hover:opacity-95 sm:px-5"
                     asChild
                   >
-                    <Link to="/auth?tab=signup">Get Started</Link>
+                    <Link to="/auth?tab=signup" className="whitespace-nowrap">Get Started</Link>
                   </Button>
                 </>
               )}
@@ -237,32 +224,18 @@ const Index = () => {
             Manage college events, placements, and campus workflows in one
             organized place.
           </p>
-
-          <form
-            onSubmit={handleSearchAction}
-            className="mx-auto mt-5 flex w-full max-w-3xl flex-col gap-2 rounded-2xl border border-[#6D28D9]/20 bg-white p-2 shadow-lg shadow-[#0B193D]/5 sm:flex-row sm:items-center"
-          >
-            <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6D28D9]" />
-              <Input
-                value={searchText}
-                onChange={(e) => setSearchText(e.target.value)}
-                placeholder={
-                  activeTab === 'placements'
-                    ? 'Preview roles, companies, drives...'
-                    : 'Preview events, fests, venues...'
-                }
-                className="border-0 bg-transparent pl-10 text-[#0B193D] placeholder:text-[#64748B] shadow-none focus-visible:ring-0"
-              />
-            </div>
+          <div className="mx-auto mt-6 flex flex-wrap items-center justify-center gap-3">
             <Button
-              type="submit"
-              className="rounded-xl bg-gradient-to-r from-[#0B193D] to-[#6D28D9] px-5 text-white hover:opacity-95"
+              size="lg"
+              className="rounded-xl bg-gradient-to-r from-[#0B193D] to-[#6D28D9] px-7 text-white shadow-lg shadow-[#6D28D9]/20 transition-all hover:opacity-95"
+              asChild
             >
-              {user ? 'Continue' : 'Sign In to Access'}
-              <ArrowRight className="ml-1.5 h-4 w-4" />
+              <Link to={user ? '/events' : '/auth'}>
+                {user ? 'Open Campus Portal' : 'Sign In to Access'}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
             </Button>
-          </form>
+          </div>
 
           <div className="mx-auto mt-3.5 flex max-w-3xl flex-wrap items-center justify-center gap-2">
             {topicTags.map((label) => (
@@ -489,3 +462,4 @@ const Index = () => {
 };
 
 export default Index;
+
