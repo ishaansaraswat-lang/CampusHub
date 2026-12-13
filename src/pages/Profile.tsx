@@ -153,7 +153,7 @@ export default function Profile() {
       <div className="space-y-6">
         <div className="rounded-2xl bg-[#0B1220] p-6 text-white shadow-lg">
           <div className="flex items-start gap-4">
-            <div className="rounded-xl bg-blue-600 p-3">
+            <div className="rounded-xl bg-gradient-to-r from-[#0B193D] to-[#6D28D9] p-3">
               {isStudent ? (
                 <GraduationCap className="h-6 w-6" />
               ) : (
@@ -669,3 +669,4 @@ export default function Profile() {
     </MainLayout>
   );
 }
+

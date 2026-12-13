@@ -306,7 +306,7 @@ export default function Attendance() {
             label="Attendance Rate"
             value={`${attendancePercentage.toFixed(1)}%`}
             icon={UserCheck}
-            iconClass="bg-blue-500/10 text-blue-600"
+            iconClass="bg-[#6D28D9]/10 text-[#5B21B6]"
           />
         </div>
 
@@ -558,3 +558,4 @@ function StatCard({
     </Card>
   );
 }
+

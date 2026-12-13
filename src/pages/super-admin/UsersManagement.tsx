@@ -59,7 +59,7 @@ const ROLE_STYLES: Record<
   { badge: string; icon: typeof Users }
 > = {
   student: {
-    badge: 'border-blue-200 bg-blue-50 text-blue-700',
+    badge: 'border-blue-200 bg-[#6D28D9]/10 text-blue-700',
     icon: UserRound,
   },
   event_admin: {
@@ -514,3 +514,4 @@ export default function UsersManagement() {
     </MainLayout>
   );
 }
+

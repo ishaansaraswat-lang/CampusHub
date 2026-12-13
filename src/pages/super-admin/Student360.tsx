@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -21,6 +21,62 @@ import {
   RefreshCw,
 } from 'lucide-react';
 
+
+const filterStudentOnlyRecords = <T extends Record<string, any>>(items: T[]): T[] => {
+  if (!Array.isArray(items)) return [];
+
+  const nonStudentRoles = new Set([
+    'admin',
+    'super_admin',
+    'superadmin',
+    'event_admin',
+    'eventadmin',
+    'placement_cell',
+    'placementcell',
+    'staff',
+    'faculty',
+    'moderator',
+    'operator',
+  ]);
+
+  const hasRoleInfo = items.some((item) => {
+    const r =
+      item?.role ??
+      item?.user_role ??
+      item?.account_type ??
+      item?.profile?.role ??
+      (Array.isArray(item?.roles) ? item.roles[0] : undefined);
+    return typeof r === 'string' && r.trim().length > 0;
+  });
+
+  return items.filter((item) => {
+    const email = String(item?.email ?? item?.profiles?.email ?? '').toLowerCase();
+    if (
+      email.startsWith('superadmin@') ||
+      email.startsWith('admin@') ||
+      email.includes('+admin')
+    ) {
+      return false;
+    }
+
+    const rawRole =
+      item?.role ??
+      item?.user_role ??
+      item?.account_type ??
+      item?.profile?.role ??
+      (Array.isArray(item?.roles) ? item.roles[0] : '');
+
+    const normalizedRole = String(rawRole ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+
+    if (normalizedRole) {
+      if (nonStudentRoles.has(normalizedRole)) return false;
+      return normalizedRole === 'student';
+    }
+
+    // Agar role field bilkul available nahi hai, toh tabhi allow karein jab role metadata exist na karta ho
+    return !hasRoleInfo;
+  });
+};
 interface Student {
   id: string;
   user_id: string;
@@ -233,7 +289,7 @@ export default function Student360() {
   const filteredStudents = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    return students.filter(
+    return filterStudentOnlyRecords(students).filter(
       (student) =>
         (
           student.name?.toLowerCase().includes(query) ||
@@ -339,14 +395,14 @@ export default function Student360() {
                   className="h-10 rounded-md border bg-background px-3 text-sm"
                 >
                   <option value="all">All Courses</option>
-                  {Array.from(new Set(students.map((s) => s.department).filter(Boolean))).map((course) => (
+                  {Array.from(new Set(filterStudentOnlyRecords(students).map((s) => s.department).filter(Boolean))).map((course) => (
                     <option key={course} value={course!}>{course}</option>
                   ))}
                 </select>
               </div>
 
               <p className="pt-3 text-xs text-muted-foreground">
-                Showing <span className="font-semibold text-foreground">{filteredStudents.length}</span> of {students.length} students
+                Showing <span className="font-semibold text-foreground">{filterStudentOnlyRecords(filteredStudents).length}</span> of {filterStudentOnlyRecords(students).length} students
               </p>
             </CardHeader>
 
@@ -355,12 +411,12 @@ export default function Student360() {
                 <div className="py-10 text-center text-muted-foreground">
                   Loading students...
                 </div>
-              ) : filteredStudents.length === 0 ? (
+              ) : filterStudentOnlyRecords(filteredStudents).length === 0 ? (
                 <div className="py-10 text-center text-muted-foreground">
                   No students found.
                 </div>
               ) : (
-                filteredStudents.map((student) => (
+                filterStudentOnlyRecords(filteredStudents).map((student) => (
                   <button
                     key={student.id}
                     onClick={() => setSelectedStudent(student)}
@@ -835,6 +891,7 @@ export default function Student360() {
     </MainLayout>
   );
 }
+
 
 
 

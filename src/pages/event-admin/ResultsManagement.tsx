@@ -109,7 +109,7 @@ export default function ResultsManagement() {
     if (pos === 1) return 'bg-amber-50 text-amber-700 border-amber-200';
     if (pos === 2) return 'bg-slate-100 text-slate-700 border-slate-200';
     if (pos === 3) return 'bg-orange-50 text-orange-700 border-orange-200';
-    return 'bg-blue-50 text-blue-700 border-blue-200';
+    return 'bg-[#6D28D9]/10 text-blue-700 border-blue-200';
   };
 
   return (
@@ -142,7 +142,7 @@ export default function ResultsManagement() {
               <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
                 <DialogTrigger asChild>
                   <Button
-                    className="h-11 rounded-xl bg-white px-5 font-semibold text-blue-700 shadow-sm hover:bg-blue-50"
+                    className="h-11 rounded-xl bg-white px-5 font-semibold text-blue-700 shadow-sm hover:bg-[#6D28D9]/10"
                     onClick={() =>
                       setForm({
                         position: results.length + 1,
@@ -333,7 +333,7 @@ export default function ResultsManagement() {
           <CardContent className="p-0">
             {!selectedSubEvent ? (
               <div className="flex min-h-[300px] flex-col items-center justify-center px-6 text-center">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#6D28D9]/10 text-[#5B21B6]">
                   <Trophy className="h-7 w-7" />
                 </div>
 
@@ -379,7 +379,7 @@ export default function ResultsManagement() {
                       </p>
                     </div>
 
-                    <div className="rounded-lg bg-blue-50 px-3 py-2 text-xs font-medium text-blue-700">
+                    <div className="rounded-lg bg-[#6D28D9]/10 px-3 py-2 text-xs font-medium text-blue-700">
                       {results.length} result
                       {results.length === 1 ? '' : 's'}
                     </div>
@@ -407,7 +407,7 @@ export default function ResultsManagement() {
                       {orderedResults.map((r) => (
                         <TableRow
                           key={r.id}
-                          className="border-border/50 transition-colors hover:bg-blue-50/40"
+                          className="border-border/50 transition-colors hover:bg-[#6D28D9]/10/40"
                         >
                           <TableCell className="pl-6">
                             <Badge
@@ -425,7 +425,7 @@ export default function ResultsManagement() {
 
                           <TableCell>
                             <div className="flex items-center gap-3">
-                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#6D28D9]/10 text-blue-700">
                                 <Trophy className="h-4 w-4" />
                               </div>
 
@@ -485,7 +485,7 @@ function StatCard({
 }) {
   const tones = {
     slate: 'bg-slate-100 text-slate-700',
-    blue: 'bg-blue-50 text-blue-700',
+    blue: 'bg-[#6D28D9]/10 text-blue-700',
     amber: 'bg-amber-50 text-amber-700',
   };
 
@@ -510,3 +510,4 @@ function StatCard({
     </Card>
   );
 }
+

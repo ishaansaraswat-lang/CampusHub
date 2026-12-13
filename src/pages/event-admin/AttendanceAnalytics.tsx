@@ -304,7 +304,7 @@ export default function AttendanceAnalytics() {
             label="Attendance Rate"
             value={`${attendanceRate.toFixed(1)}%`}
             icon={TrendingUp}
-            iconClass="bg-blue-500/10 text-blue-600"
+            iconClass="bg-[#6D28D9]/10 text-[#5B21B6]"
           />
         </div>
 
@@ -557,3 +557,4 @@ function StatCard({
     </Card>
   );
 }
+

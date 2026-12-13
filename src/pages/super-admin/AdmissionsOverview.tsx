@@ -122,7 +122,7 @@ export default function AdmissionsOverview() {
       <div className="space-y-6">
         <div className="rounded-2xl bg-[#0B1220] p-6 text-white shadow-lg">
           <div className="flex items-start gap-4">
-            <div className="rounded-xl bg-blue-600 p-3">
+            <div className="rounded-xl bg-gradient-to-r from-[#0B193D] to-[#6D28D9] p-3">
               <ShieldCheck className="h-6 w-6" />
             </div>
             <div>
@@ -236,7 +236,7 @@ export default function AdmissionsOverview() {
               )}
             </Card>
 
-            <div className="flex items-center gap-2 rounded-xl border border-blue-100 bg-blue-50 p-4 text-sm text-blue-800">
+            <div className="flex items-center gap-2 rounded-xl border border-blue-100 bg-[#6D28D9]/10 p-4 text-sm text-blue-800">
               <ShieldCheck className="h-4 w-4 shrink-0" />
               Super Admin can view and monitor individual admissions records. All admissions modifications remain restricted to the Admissions Admin.
             </div>
@@ -319,3 +319,4 @@ function Detail({
     </div>
   );
 }
+

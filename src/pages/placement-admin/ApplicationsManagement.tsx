@@ -206,8 +206,8 @@ export default function ApplicationsManagement() {
 
           <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
             <div className="mb-3 flex items-center justify-between">
-              <div className="rounded-xl bg-blue-500/10 p-2.5">
-                <UserCheck className="h-5 w-5 text-blue-600" />
+              <div className="rounded-xl bg-[#6D28D9]/10 p-2.5">
+                <UserCheck className="h-5 w-5 text-[#5B21B6]" />
               </div>
             </div>
             <p className="text-2xl font-bold">{shortlistedCount}</p>
@@ -597,3 +597,4 @@ export default function ApplicationsManagement() {
     </MainLayout>
   );
 }
+

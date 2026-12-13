@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { Badge } from '@/components/ui/badge';
 import { Link } from 'react-router-dom';
@@ -161,8 +161,8 @@ export function PlacementDashboard() {
       <div className="grid gap-4 md:grid-cols-3">
         <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
           <div className="mb-3 flex items-center justify-between">
-            <div className="rounded-xl bg-blue-500/10 p-2.5">
-              <TrendingUp className="h-5 w-5 text-blue-600" />
+            <div className="rounded-xl bg-[#6D28D9]/10 p-2.5">
+              <TrendingUp className="h-5 w-5 text-[#5B21B6]" />
             </div>
             <span className="text-xs font-medium text-muted-foreground">
               Current
@@ -324,4 +324,5 @@ export function PlacementDashboard() {
     </div>
   );
 }
+
 

@@ -143,7 +143,7 @@ export default function Dashboard() {
       return 'bg-red-50 text-red-700 border-red-200';
     }
 
-    return 'bg-slate-50 text-slate-600 border-slate-200';
+    return 'bg-[#f8f9fd] text-slate-600 border-slate-200';
   };
 
   return (
@@ -151,14 +151,14 @@ export default function Dashboard() {
       <div className="space-y-7">
         {/* Hero */}
         <section className="relative overflow-hidden rounded-3xl bg-[#0B1220] px-6 py-7 text-white shadow-xl md:px-8 md:py-9">
-          <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-blue-500/20 blur-3xl" />
+          <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#6D28D9]/20 blur-3xl" />
           <div className="absolute -bottom-24 left-1/3 h-56 w-56 rounded-full bg-indigo-500/10 blur-3xl" />
 
           <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-4">
               <Avatar className="h-16 w-16 border-2 border-white/20 shadow-lg">
                 <AvatarImage src={profile?.avatar_url || ''} />
-                <AvatarFallback className="bg-blue-600 text-lg font-bold text-white">
+                <AvatarFallback className="bg-gradient-to-r from-[#0B193D] to-[#6D28D9] text-lg font-bold text-white">
                   {profile?.name?.charAt(0)?.toUpperCase() || 'S'}
                 </AvatarFallback>
               </Avatar>
@@ -178,7 +178,7 @@ export default function Dashboard() {
 
             <Button
               asChild
-              className="w-full bg-white text-slate-900 hover:bg-slate-100 md:w-auto"
+              className="w-full bg-white text-[#0B193D] hover:bg-slate-100 md:w-auto"
             >
               <Link to="/profile">
                 <UserRound className="mr-2 h-4 w-4" />
@@ -201,7 +201,7 @@ export default function Dashboard() {
                     {loading ? '—' : data.events.length}
                   </p>
                 </div>
-                <div className="rounded-xl bg-blue-50 p-3 text-blue-600">
+                <div className="rounded-xl bg-[#6D28D9]/10 p-3 text-[#5B21B6]">
                   <CalendarDays className="h-5 w-5" />
                 </div>
               </div>
@@ -315,7 +315,7 @@ export default function Dashboard() {
                       className="group rounded-2xl border border-border/60 p-4 transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <div className="rounded-xl bg-blue-50 p-2.5 text-blue-600">
+                        <div className="rounded-xl bg-[#6D28D9]/10 p-2.5 text-[#5B21B6]">
                           <CalendarDays className="h-5 w-5" />
                         </div>
 
@@ -480,7 +480,7 @@ export default function Dashboard() {
                     className="flex flex-col gap-3 rounded-xl border border-border/60 p-4 sm:flex-row sm:items-center sm:justify-between"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="rounded-lg bg-blue-50 p-2.5 text-blue-600">
+                      <div className="rounded-lg bg-[#6D28D9]/10 p-2.5 text-[#5B21B6]">
                         <BriefcaseBusiness className="h-4 w-4" />
                       </div>
                       <div>
@@ -514,3 +514,4 @@ export default function Dashboard() {
     </MainLayout>
   );
 }
+

@@ -202,7 +202,7 @@ export default function AdmissionsDashboard() {
             </div>
 
             <div className="flex gap-3">
-              <Button onClick={() => refetch()} disabled={isLoading} className="rounded-xl bg-blue-600 hover:bg-blue-500"><RefreshCw className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />Refresh Data</Button>
+              <Button onClick={() => refetch()} disabled={isLoading} className="rounded-xl bg-gradient-to-r from-[#0B193D] to-[#6D28D9] hover:bg-[#6D28D9]"><RefreshCw className={`mr-2 h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />Refresh Data</Button>
             </div>
           </div>
         </div>
@@ -210,7 +210,7 @@ export default function AdmissionsDashboard() {
         {/* Overall KPIs */}
         <div>
           <div className="mb-3 flex items-center gap-2">
-            <Layers3 className="h-4 w-4 text-blue-600" />
+            <Layers3 className="h-4 w-4 text-[#5B21B6]" />
             <p className="text-sm font-semibold text-slate-700">
               Overall Admissions Performance
             </p>
@@ -233,8 +233,8 @@ export default function AdmissionsDashboard() {
                       : totalApplications.toLocaleString()}
                   </p>
 
-                  <div className="rounded-xl bg-blue-500/10 p-3">
-                    <FileText className="h-5 w-5 text-blue-600" />
+                  <div className="rounded-xl bg-[#6D28D9]/10 p-3">
+                    <FileText className="h-5 w-5 text-[#5B21B6]" />
                   </div>
                 </div>
 
@@ -347,7 +347,7 @@ export default function AdmissionsDashboard() {
 
             <CardContent>
               {recentRecords.length === 0 ? (
-                <div className="rounded-2xl bg-slate-50 py-12 text-center">
+                <div className="rounded-2xl bg-[#f8f9fd] py-12 text-center">
                   <CalendarDays className="mx-auto h-8 w-8 text-slate-400" />
 
                   <p className="mt-3 font-semibold text-slate-700">
@@ -385,10 +385,10 @@ export default function AdmissionsDashboard() {
                       {recentRecords.map((record) => (
                         <tr
                           key={record.id}
-                          className="border-b last:border-0 transition-colors hover:bg-slate-50/80"
+                          className="border-b last:border-0 transition-colors hover:bg-[#f8f9fd]/80"
                         >
                           <td className="py-4">
-                            <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
+                            <span className="rounded-lg bg-[#6D28D9]/10 px-2.5 py-1 text-xs font-semibold text-blue-700">
                               {formatAcademicYear(record.academic_year)}
                             </span>
                           </td>
@@ -433,8 +433,8 @@ export default function AdmissionsDashboard() {
                   </p>
                 </div>
 
-                <div className="rounded-xl bg-blue-500/10 p-2">
-                  <Filter className="h-4 w-4 text-blue-600" />
+                <div className="rounded-xl bg-[#6D28D9]/10 p-2">
+                  <Filter className="h-4 w-4 text-[#5B21B6]" />
                 </div>
               </div>
             </CardHeader>
@@ -449,7 +449,7 @@ export default function AdmissionsDashboard() {
                 <select
                   value={activeYear}
                   onChange={(e) => setSelectedYear(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
+                  className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-800 outline-none transition focus:border-[#6D28D9]/40 focus:ring-2 focus:ring-blue-500/20"
                 >
                   {academicYears.length > 1 && (
                     <option value="all">
@@ -547,6 +547,7 @@ export default function AdmissionsDashboard() {
     </MainLayout>
   );
 }
+
 
 
 

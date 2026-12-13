@@ -77,8 +77,8 @@ export default function EventsManagement() {
           </div>
 
           <div className="rounded-2xl border border-border/70 bg-card p-5 shadow-sm">
-            <div className="mb-3 w-fit rounded-xl bg-blue-500/10 p-2.5">
-              <Activity className="h-5 w-5 text-blue-600" />
+            <div className="mb-3 w-fit rounded-xl bg-[#6D28D9]/10 p-2.5">
+              <Activity className="h-5 w-5 text-[#5B21B6]" />
             </div>
             <p className="text-2xl font-bold">{activeEvents}</p>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -288,3 +288,4 @@ function ActionButton({
     </Button>
   );
 }
+

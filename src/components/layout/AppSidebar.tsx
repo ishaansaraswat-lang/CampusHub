@@ -1,4 +1,4 @@
-import { Link, NavLink, useLocation } from 'react-router-dom';
+﻿import { Link, NavLink, useLocation } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { useRole } from '@/hooks/useRole';
 import { useAuth } from '@/contexts/AuthContext';
@@ -40,6 +40,62 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
+
+const filterStudentOnlyRecords = <T extends Record<string, any>>(items: T[]): T[] => {
+  if (!Array.isArray(items)) return [];
+
+  const nonStudentRoles = new Set([
+    'admin',
+    'super_admin',
+    'superadmin',
+    'event_admin',
+    'eventadmin',
+    'placement_cell',
+    'placementcell',
+    'staff',
+    'faculty',
+    'moderator',
+    'operator',
+  ]);
+
+  const hasRoleInfo = items.some((item) => {
+    const r =
+      item?.role ??
+      item?.user_role ??
+      item?.account_type ??
+      item?.profile?.role ??
+      (Array.isArray(item?.roles) ? item.roles[0] : undefined);
+    return typeof r === 'string' && r.trim().length > 0;
+  });
+
+  return items.filter((item) => {
+    const email = String(item?.email ?? item?.profiles?.email ?? '').toLowerCase();
+    if (
+      email.startsWith('superadmin@') ||
+      email.startsWith('admin@') ||
+      email.includes('+admin')
+    ) {
+      return false;
+    }
+
+    const rawRole =
+      item?.role ??
+      item?.user_role ??
+      item?.account_type ??
+      item?.profile?.role ??
+      (Array.isArray(item?.roles) ? item.roles[0] : '');
+
+    const normalizedRole = String(rawRole ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+
+    if (normalizedRole) {
+      if (nonStudentRoles.has(normalizedRole)) return false;
+      return normalizedRole === 'student';
+    }
+
+    // Agar role field bilkul available nahi hai, toh tabhi allow karein jab role metadata exist na karta ho
+    return !hasRoleInfo;
+  });
+};
 interface NavItem {
   title: string;
   url: string;
@@ -214,7 +270,7 @@ export function AppSidebar() {
                   className={cn(
                     'h-11 rounded-xl px-4 font-medium transition-all duration-200',
                     active
-                      ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20 hover:bg-blue-500 hover:text-white'
+                      ? 'bg-gradient-to-r from-[#0B193D] to-[#6D28D9] text-white shadow-md shadow-blue-600/20 hover:bg-[#6D28D9] hover:text-white'
                       : 'text-slate-300 hover:bg-white/5 hover:text-white',
                   )}
                 >
@@ -244,7 +300,7 @@ export function AppSidebar() {
     <Sidebar className="border-none bg-[#0B1220] text-white">
       <SidebarHeader className="bg-[#0B1220] border-b border-white/10">
         <div className="flex items-center gap-3 px-4 py-6">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/25">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-r from-[#0B193D] to-[#6D28D9] text-white shadow-lg shadow-blue-600/25">
             <GraduationCap className="h-5 w-5" />
           </div>
 
@@ -270,7 +326,7 @@ export function AppSidebar() {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
                   isActive
-                    ? 'bg-blue-600 text-white shadow-lg'
+                    ? 'bg-gradient-to-r from-[#0B193D] to-[#6D28D9] text-white shadow-lg'
                     : 'text-slate-300 hover:bg-white/5 hover:text-white'
                 }`
               }
@@ -287,7 +343,7 @@ export function AppSidebar() {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
                   isActive
-                    ? 'bg-blue-600 text-white shadow-lg'
+                    ? 'bg-gradient-to-r from-[#0B193D] to-[#6D28D9] text-white shadow-lg'
                     : 'text-slate-300 hover:bg-white/5 hover:text-white'
                 }`
               }
@@ -309,7 +365,7 @@ export function AppSidebar() {
             >
               <Avatar className="h-9 w-9 ring-2 ring-white/10">
                 <AvatarImage src={profile?.avatar_url || undefined} />
-                <AvatarFallback className="bg-blue-600 text-white">
+                <AvatarFallback className="bg-gradient-to-r from-[#0B193D] to-[#6D28D9] text-white">
                   {profile?.name ? getInitials(profile.name) : 'U'}
                 </AvatarFallback>
               </Avatar>
@@ -339,6 +395,8 @@ export function AppSidebar() {
     </Sidebar>
   );
 }
+
+
 
 
 

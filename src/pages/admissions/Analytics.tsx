@@ -41,7 +41,7 @@ const REGION_STYLES: Record<string, string> = {
   Delhi: "bg-emerald-50 text-emerald-600",
   Gujarat: "bg-amber-50 text-amber-600",
   MP: "bg-purple-50 text-purple-600",
-  Karnataka: "bg-blue-50 text-blue-600",
+  Karnataka: "bg-[#6D28D9]/10 text-[#5B21B6]",
 };
 
 export default function AdmissionsAnalytics() {
@@ -251,7 +251,7 @@ const conversionRate =
                 <span>Explorer</span>
               </div>
 
-              <h1 className="text-3xl font-bold tracking-tight text-[#0f172a]">
+              <h1 className="text-3xl font-bold tracking-tight text-[#0B193D]">
                 Admissions Explorer
               </h1>
 
@@ -284,7 +284,7 @@ const conversionRate =
 
           {/* Academic Session */}
           <div className="flex flex-wrap items-center gap-3">
-            <p className="mr-2 text-sm font-semibold text-[#0f172a]">
+            <p className="mr-2 text-sm font-semibold text-[#0B193D]">
               Academic Session
             </p>
 
@@ -294,8 +294,8 @@ const conversionRate =
                 onClick={() => setSession(option)}
                 className={`rounded-xl px-7 py-3 text-sm font-semibold transition-all ${
                   session === option
-                    ? "bg-[#2563eb] text-white shadow-md shadow-blue-200"
-                    : "bg-white text-slate-700 shadow-sm hover:bg-slate-50"
+                    ? "bg-[#6D28D9] text-white shadow-md shadow-blue-200"
+                    : "bg-white text-slate-700 shadow-sm hover:bg-[#f8f9fd]"
                 }`}
               >
                 {option}
@@ -307,14 +307,14 @@ const conversionRate =
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
             <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between">
-                <div className="rounded-full bg-blue-50 p-3">
-                  <FileText className="h-5 w-5 text-blue-600" />
+                <div className="rounded-full bg-[#6D28D9]/10 p-3">
+                  <FileText className="h-5 w-5 text-[#5B21B6]" />
                 </div>
               </div>
               <p className="mt-4 text-sm text-slate-500">
                 Total Applications
               </p>
-              <p className="mt-1 text-3xl font-bold text-[#0f172a]">
+              <p className="mt-1 text-3xl font-bold text-[#0B193D]">
                 {formatNumber(totalApplications)}
               </p>
               <p className="mt-1 text-xs text-slate-500">
@@ -325,13 +325,13 @@ const conversionRate =
             </div>
 
             <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-              <div className="rounded-full bg-blue-50 p-3 w-fit">
-                <UserCheck className="h-5 w-5 text-blue-600" />
+              <div className="rounded-full bg-[#6D28D9]/10 p-3 w-fit">
+                <UserCheck className="h-5 w-5 text-[#5B21B6]" />
               </div>
               <p className="mt-4 text-sm text-slate-500">
                 Total Admissions
               </p>
-              <p className="mt-1 text-3xl font-bold text-[#0f172a]">
+              <p className="mt-1 text-3xl font-bold text-[#0B193D]">
                 {formatNumber(totalAdmissions)}
               </p>
               <p className="mt-1 text-xs text-slate-500">
@@ -346,7 +346,7 @@ const conversionRate =
               <p className="mt-4 text-sm text-slate-500">
                 Conversion Rate
               </p>
-              <p className="mt-1 text-3xl font-bold text-[#0f172a]">
+              <p className="mt-1 text-3xl font-bold text-[#0B193D]">
                 {conversionRate.toFixed(1)}%
               </p>
               <p className="mt-1 text-xs text-slate-500">
@@ -355,13 +355,13 @@ const conversionRate =
             </div>
 
             <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-              <div className="rounded-full bg-blue-50 p-3 w-fit">
-                <MapPin className="h-5 w-5 text-blue-600" />
+              <div className="rounded-full bg-[#6D28D9]/10 p-3 w-fit">
+                <MapPin className="h-5 w-5 text-[#5B21B6]" />
               </div>
               <p className="mt-4 text-sm text-slate-500">
                 Regions
               </p>
-              <p className="mt-1 text-3xl font-bold text-[#0f172a]">
+              <p className="mt-1 text-3xl font-bold text-[#0B193D]">
                 {regions}
               </p>
               <p className="mt-1 text-xs text-slate-500">
@@ -370,13 +370,13 @@ const conversionRate =
             </div>
 
             <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
-              <div className="rounded-full bg-blue-50 p-3 w-fit">
-                <BookOpen className="h-5 w-5 text-blue-600" />
+              <div className="rounded-full bg-[#6D28D9]/10 p-3 w-fit">
+                <BookOpen className="h-5 w-5 text-[#5B21B6]" />
               </div>
               <p className="mt-4 text-sm text-slate-500">
                 Courses
               </p>
-              <p className="mt-1 text-3xl font-bold text-[#0f172a]">
+              <p className="mt-1 text-3xl font-bold text-[#0B193D]">
                 {courses}
               </p>
               <p className="mt-1 text-xs text-slate-500">
@@ -387,7 +387,7 @@ const conversionRate =
 
           {/* Regions */}
           <div>
-            <h2 className="mb-3 text-base font-bold text-[#0f172a]">
+            <h2 className="mb-3 text-base font-bold text-[#0B193D]">
               Select State / Region
             </h2>
 
@@ -396,17 +396,17 @@ const conversionRate =
                 onClick={() => setSelectedRegion("All")}
                 className={`rounded-xl border p-4 text-left transition-all ${
                   selectedRegion === "All"
-                    ? "border-blue-500 bg-blue-50/40 shadow-sm"
+                    ? "border-[#6D28D9]/40 bg-[#6D28D9]/10/40 shadow-sm"
                     : "border-slate-200 bg-white hover:border-blue-200"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="rounded-full bg-blue-50 p-3">
-                    <Map className="h-5 w-5 text-blue-600" />
+                  <div className="rounded-full bg-[#6D28D9]/10 p-3">
+                    <Map className="h-5 w-5 text-[#5B21B6]" />
                   </div>
 
                   <div>
-                    <p className="font-semibold text-[#0f172a]">
+                    <p className="font-semibold text-[#0B193D]">
                       All States
                     </p>
                     <p className="text-sm text-slate-500">
@@ -422,7 +422,7 @@ const conversionRate =
                   onClick={() => setSelectedRegion(region)}
                   className={`rounded-xl border p-4 text-left transition-all ${
                     selectedRegion === region
-                      ? "border-blue-500 bg-blue-50/40 shadow-sm"
+                      ? "border-[#6D28D9]/40 bg-[#6D28D9]/10/40 shadow-sm"
                       : "border-slate-200 bg-white hover:border-blue-200"
                   }`}
                 >
@@ -430,14 +430,14 @@ const conversionRate =
                     <div
                       className={`rounded-full p-3 ${
                         REGION_STYLES[region] ||
-                        "bg-blue-50 text-blue-600"
+                        "bg-[#6D28D9]/10 text-[#5B21B6]"
                       }`}
                     >
                       <MapPin className="h-5 w-5" />
                     </div>
 
                     <div>
-                      <p className="font-semibold text-[#0f172a]">
+                      <p className="font-semibold text-[#0B193D]">
                         {region}
                       </p>
                       <p className="text-sm text-slate-500">
@@ -454,7 +454,7 @@ const conversionRate =
           <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
             <div className="flex flex-col gap-2 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-xl font-bold text-[#0f172a]">
+                <h2 className="text-xl font-bold text-[#0B193D]">
                   Admission Records
                 </h2>
                 <p className="text-sm text-slate-500">
@@ -466,7 +466,7 @@ const conversionRate =
                 </p>
               </div>
 
-              <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-600">
+              <span className="rounded-full bg-[#6D28D9]/10 px-4 py-2 text-sm font-semibold text-[#5B21B6]">
                 {topReason} records
               </span>
             </div>
@@ -533,7 +533,7 @@ const conversionRate =
                       return (
                         <tr
                           key={record.id}
-                          className="border-b border-slate-100 last:border-0 hover:bg-slate-50/70"
+                          className="border-b border-slate-100 last:border-0 hover:bg-[#f8f9fd]/70"
                         >
                           <td className="px-5 py-3.5 font-medium text-slate-600">
                             {index + 1}
@@ -543,7 +543,7 @@ const conversionRate =
                             {record.academic_year}
                           </td>
 
-                          <td className="px-5 py-3.5 font-medium text-[#0f172a]">
+                          <td className="px-5 py-3.5 font-medium text-[#0B193D]">
                             {record.course}
                           </td>
 
@@ -593,12 +593,12 @@ const conversionRate =
           <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
             <div className="border-b border-slate-100 px-5 py-4">
               <div className="flex items-center gap-3">
-                <div className="rounded-xl bg-blue-50 p-2.5">
-                  <FileText className="h-5 w-5 text-blue-600" />
+                <div className="rounded-xl bg-[#6D28D9]/10 p-2.5">
+                  <FileText className="h-5 w-5 text-[#5B21B6]" />
                 </div>
 
                 <div>
-                  <h2 className="text-xl font-bold text-[#0f172a]">
+                  <h2 className="text-xl font-bold text-[#0B193D]">
                     Course-wise Summary
                   </h2>
 
@@ -645,7 +645,7 @@ const conversionRate =
                       key={item.course}
                       className="border-b border-slate-100 last:border-0"
                     >
-                      <td className="px-5 py-3.5 font-medium text-[#0f172a]">
+                      <td className="px-5 py-3.5 font-medium text-[#0B193D]">
                         {item.course}
                       </td>
 
@@ -687,5 +687,6 @@ const conversionRate =
     </MainLayout>
   );
 }
+
 
 

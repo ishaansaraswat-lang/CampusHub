@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+ï»¿import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Search,
@@ -167,7 +167,7 @@ export default function AdmissionsExplorer() {
             <div className="mb-2 flex items-center gap-2 text-sm text-muted-foreground">
               <Link
                 to="/admissions/manage"
-                className="hover:text-blue-600"
+                className="hover:text-[#5B21B6]"
               >
                 Admissions
               </Link>
@@ -191,13 +191,13 @@ export default function AdmissionsExplorer() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search course, region..."
-                className="h-11 w-64 rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-sm outline-none transition focus:border-blue-500"
+                className="h-11 w-64 rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-sm outline-none transition focus:border-[#6D28D9]/40"
               />
             </div>
 
             <button
               onClick={exportCSV}
-              className="flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold shadow-sm transition hover:bg-slate-50"
+              className="flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold shadow-sm transition hover:bg-[#f8f9fd]"
             >
               <Download className="h-4 w-4" />
               Export
@@ -219,8 +219,8 @@ export default function AdmissionsExplorer() {
                   onClick={() => setSession(item)}
                   className={`rounded-xl px-6 py-3 text-sm font-semibold transition ${
                     session === item
-                      ? "bg-blue-600 text-white shadow-md"
-                      : "border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50"
+                      ? "bg-gradient-to-r from-[#0B193D] to-[#6D28D9] text-white shadow-md"
+                      : "border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-[#6D28D9]/10"
                   }`}
                 >
                   {item === "All" ? "All Sessions" : item}
@@ -234,7 +234,7 @@ export default function AdmissionsExplorer() {
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
           <Card className="rounded-2xl border-0 shadow-sm">
             <CardContent className="p-5">
-              <FileText className="mb-4 h-5 w-5 text-blue-600" />
+              <FileText className="mb-4 h-5 w-5 text-[#5B21B6]" />
               <p className="text-sm text-muted-foreground">
                 Applications
               </p>
@@ -331,7 +331,7 @@ export default function AdmissionsExplorer() {
                   onClick={() => setRegion(item)}
                   className={`rounded-2xl border p-4 text-left transition ${
                     region === item
-                      ? "border-blue-500 bg-blue-50 shadow-sm"
+                      ? "border-[#6D28D9]/40 bg-[#6D28D9]/10 shadow-sm"
                       : "border-slate-200 bg-white hover:border-blue-300 hover:shadow-sm"
                   }`}
                 >
@@ -339,7 +339,7 @@ export default function AdmissionsExplorer() {
                     <div
                       className={`flex h-9 w-9 items-center justify-center rounded-xl ${
                         region === item
-                          ? "bg-blue-600 text-white"
+                          ? "bg-gradient-to-r from-[#0B193D] to-[#6D28D9] text-white"
                           : "bg-slate-100 text-slate-600"
                       }`}
                     >
@@ -366,11 +366,11 @@ export default function AdmissionsExplorer() {
             <div>
               <CardTitle>Admission Records</CardTitle>
               <p className="mt-1 text-sm text-muted-foreground">
-                Showing records for {regionLabel} · {currentLabel}
+                Showing records for {regionLabel} ï¿½ {currentLabel}
               </p>
             </div>
 
-            <span className="rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-600">
+            <span className="rounded-full bg-[#6D28D9]/10 px-4 py-2 text-sm font-semibold text-[#5B21B6]">
               {filteredRecords.length} records
             </span>
           </CardHeader>
@@ -419,14 +419,14 @@ export default function AdmissionsExplorer() {
                       return (
                         <tr
                           key={record.id}
-                          className="border-b last:border-0 hover:bg-slate-50"
+                          className="border-b last:border-0 hover:bg-[#f8f9fd]"
                         >
                           <td className="px-4 py-4 text-muted-foreground">
                             {index + 1}
                           </td>
 
                           <td className="px-4 py-4">
-                            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-600">
+                            <span className="rounded-full bg-[#6D28D9]/10 px-3 py-1 text-xs font-semibold text-[#5B21B6]">
                               {record.academic_year}
                             </span>
                           </td>
@@ -465,7 +465,7 @@ export default function AdmissionsExplorer() {
           <CardHeader>
             <CardTitle>Course-wise Summary</CardTitle>
             <p className="text-sm text-muted-foreground">
-              Performance for {regionLabel} · {currentLabel}
+              Performance for {regionLabel} ï¿½ {currentLabel}
             </p>
           </CardHeader>
 
@@ -526,7 +526,7 @@ export default function AdmissionsExplorer() {
         <div>
           <Link
             to="/admissions/manage"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#5B21B6] hover:text-[#6D28D9]"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Admissions Management
@@ -536,4 +536,5 @@ export default function AdmissionsExplorer() {
     </MainLayout>
   );
 }
+
 

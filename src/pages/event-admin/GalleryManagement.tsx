@@ -130,7 +130,7 @@ export default function GalleryManagement() {
                 onOpenChange={setDialogOpen}
               >
                 <DialogTrigger asChild>
-                  <Button className="h-11 rounded-xl bg-white px-5 font-semibold text-blue-700 shadow-sm hover:bg-blue-50">
+                  <Button className="h-11 rounded-xl bg-white px-5 font-semibold text-blue-700 shadow-sm hover:bg-[#6D28D9]/10">
                     <Plus className="mr-2 h-4 w-4" />
                     Upload Image
                   </Button>
@@ -155,7 +155,7 @@ export default function GalleryManagement() {
                           fileInputRef.current?.click()
                         }
                       >
-                        <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                        <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-[#6D28D9]/10 text-[#5B21B6]">
                           <Upload className="h-5 w-5" />
                         </div>
 
@@ -317,7 +317,7 @@ export default function GalleryManagement() {
         {!selectedEvent ? (
           <Card className="rounded-2xl border-border/70 shadow-sm">
             <CardContent className="flex min-h-[300px] flex-col items-center justify-center px-6 text-center">
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#6D28D9]/10 text-[#5B21B6]">
                 <Image className="h-7 w-7" />
               </div>
 
@@ -339,7 +339,7 @@ export default function GalleryManagement() {
         ) : gallery.length === 0 ? (
           <Card className="rounded-2xl border-border/70 shadow-sm">
             <CardContent className="flex min-h-[300px] flex-col items-center justify-center px-6 text-center">
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#6D28D9]/10 text-[#5B21B6]">
                 <Images className="h-7 w-7" />
               </div>
 
@@ -449,7 +449,7 @@ function StatCard({
 }) {
   const tones = {
     slate: 'bg-slate-100 text-slate-700',
-    blue: 'bg-blue-50 text-blue-700',
+    blue: 'bg-[#6D28D9]/10 text-blue-700',
     indigo: 'bg-indigo-50 text-indigo-700',
   };
 
@@ -475,3 +475,4 @@ function StatCard({
     </Card>
   );
 }
+

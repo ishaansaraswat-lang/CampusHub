@@ -1,4 +1,4 @@
-"use client";
+ï»¿"use client";
 
 import React, { useEffect, useMemo, useState } from "react";
 import { Pencil, Plus, Trash2, X, Save, Filter, BarChart3, Users, FileText, TrendingUp } from "lucide-react";
@@ -447,7 +447,7 @@ export default function AdmissionsManagement() {
           description="Select a session, region or course to drill into the admission data."
         >
           <div className="mb-5 flex items-center gap-2 text-sm font-medium text-slate-700">
-            <Filter className="h-4 w-4 text-blue-600" />
+            <Filter className="h-4 w-4 text-[#5B21B6]" />
             Filters
           </div>
 
@@ -523,7 +523,7 @@ export default function AdmissionsManagement() {
           <div className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-100">
             <div className="flex items-center justify-between">
               <p className="text-sm text-muted-foreground">Applications</p>
-              <div className="rounded-xl bg-blue-50 p-2.5 text-blue-600">
+              <div className="rounded-xl bg-[#6D28D9]/10 p-2.5 text-[#5B21B6]">
                 <FileText className="h-5 w-5" />
               </div>
             </div>
@@ -561,7 +561,7 @@ export default function AdmissionsManagement() {
               {summary.conversion.toFixed(1)}%
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Admissions ÷ applications
+              Admissions ï¿½ applications
             </p>
           </div>
 
@@ -732,7 +732,7 @@ export default function AdmissionsManagement() {
                         className="border-b last:border-0 hover:bg-muted/40"
                       >
                         <td className="px-4 py-3 font-medium">
-                          <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
+                          <span className="rounded-full bg-[#6D28D9]/10 px-2.5 py-1 text-xs font-semibold text-blue-700">
                             {record.academic_year}
                           </span>
                         </td>
@@ -786,4 +786,5 @@ export default function AdmissionsManagement() {
     </MainLayout>
   );
 }
+
 

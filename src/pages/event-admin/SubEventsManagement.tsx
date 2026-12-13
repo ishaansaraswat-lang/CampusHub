@@ -528,7 +528,7 @@ export default function EventAdminSubEventsManagement() {
               subEvents?.filter((item) => item.is_team_event)
                 .length || 0
             }
-            iconClass="bg-blue-500/10 text-blue-600"
+            iconClass="bg-[#6D28D9]/10 text-[#5B21B6]"
           />
 
           <SummaryCard
@@ -756,3 +756,4 @@ function SummaryCard({
     </Card>
   );
 }
+
