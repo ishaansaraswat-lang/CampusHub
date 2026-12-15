@@ -1,4 +1,4 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+﻿import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/use-toast';
@@ -28,9 +28,9 @@ export function useUpdateProfile() {
       if (error) throw error;
       return data;
     },
-    onSuccess: () => {
+    onSuccess: async () => {
       toast({ title: 'Profile updated successfully!' });
-      refreshProfile();
+      if (typeof refreshProfile === 'function') { await refreshProfile(); }
       queryClient.invalidateQueries({ queryKey: ['profile'] });
     },
     onError: (error: Error) => {
@@ -80,9 +80,9 @@ export function useUploadAvatar() {
       if (updateError) throw updateError;
       return data;
     },
-    onSuccess: () => {
+    onSuccess: async () => {
       toast({ title: 'Avatar uploaded successfully!' });
-      refreshProfile();
+      if (typeof refreshProfile === 'function') { await refreshProfile(); }
       queryClient.invalidateQueries({ queryKey: ['profile'] });
     },
     onError: (error: Error) => {
@@ -166,3 +166,4 @@ export function useMyPlacementApplications() {
     enabled: !!user,
   });
 }
+
