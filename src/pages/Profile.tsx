@@ -78,16 +78,16 @@ export default function Profile() {
 
   useEffect(() => {
     if (!profile) return;
-    setFormData({
-      name: profile.name || '',
-      student_id: profile.student_id || '',
-      employee_id: profile.employee_id || '',
-      designation: profile.designation || '',
-      department: profile.department || '',
-      year: profile.year?.toString() || '',
-      phone: profile.phone || '',
-      cgpa: profile.cgpa?.toString() || '',
-    });
+    setFormData((prev) => ({
+      name: profile.name || prev.name,
+      student_id: profile.student_id || prev.student_id,
+      employee_id: profile.employee_id || prev.employee_id,
+      designation: profile.designation || prev.designation,
+      department: profile.department || prev.department,
+      year: profile.year ? profile.year.toString() : prev.year,
+      phone: profile.phone || prev.phone,
+      cgpa: profile.cgpa ? profile.cgpa.toString() : prev.cgpa,
+    }));
   }, [profile]);
 
   const handleInputChange = (field: string, value: string) => {
@@ -674,6 +674,7 @@ export default function Profile() {
     </MainLayout>
   );
 }
+
 
 
 
