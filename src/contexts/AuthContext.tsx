@@ -1,4 +1,4 @@
-﻿import { createContext, useContext, useEffect, useState, useCallback } from 'react';
+﻿import { createContext, useContext, useEffect, useState, useCallback, useRef } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import type { AppRole } from '@/types/database';
@@ -23,11 +23,28 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+function areRolesEqual(a: AppRole[], b: AppRole[]): boolean {
+  if (a.length !== b.length) return false;
+  const sortedA = [...a].sort();
+  const sortedB = [...b].sort();
+  return sortedA.every((val, idx) => val === sortedB[idx]);
+}
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [roles, setRoles] = useState<AppRole[]>([]);
   const [loading, setLoading] = useState(true);
+
+  const rolesRef = useRef<AppRole[]>([]);
+  rolesRef.current = roles;
+
+  const setRolesIfChanged = useCallback((nextRoles: AppRole[]) => {
+    if (!areRolesEqual(rolesRef.current, nextRoles)) {
+      rolesRef.current = nextRoles;
+      setRoles(nextRoles);
+    }
+  }, []);
 
   const fetchUserRoles = useCallback(async (userId: string): Promise<AppRole[]> => {
     try {
@@ -51,57 +68,69 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const refreshRoles = useCallback(async () => {
     if (user) {
       const userRoles = await fetchUserRoles(user.id);
-      setRoles(userRoles);
+      setRolesIfChanged(userRoles);
     }
-  }, [user, fetchUserRoles]);
+  }, [user, fetchUserRoles, setRolesIfChanged]);
 
   useEffect(() => {
     let isMounted = true;
+    let activeRequestId = 0;
 
-    const initializeAuth = async () => {
+    const syncSessionAndRoles = async (nextSession: Session | null, showLoading: boolean) => {
+      const requestId = ++activeRequestId;
+      if (showLoading && isMounted) {
+        setLoading(true);
+      }
+
       try {
-        const { data: { session: initialSession } } = await supabase.auth.getSession();
-        if (!isMounted) return;
-
-        setSession(initialSession);
-        setUser(initialSession?.user ?? null);
-
-        if (initialSession?.user) {
-          const userRoles = await fetchUserRoles(initialSession.user.id);
-          if (isMounted) setRoles(userRoles);
-        } else {
-          setRoles([]);
+        if (!nextSession?.user) {
+          if (!isMounted || requestId !== activeRequestId) return;
+          setSession(null);
+          setUser(null);
+          setRolesIfChanged([]);
+          return;
         }
+
+        const userRoles = await fetchUserRoles(nextSession.user.id);
+        if (!isMounted || requestId !== activeRequestId) return;
+
+        setSession(nextSession);
+        setUser(nextSession.user);
+        setRolesIfChanged(userRoles);
       } catch (err) {
-        console.error('Error initializing auth:', err);
+        console.error('Error syncing auth state:', err);
       } finally {
-        if (isMounted) setLoading(false);
+        if (isMounted && requestId === activeRequestId) {
+          setLoading(false);
+        }
       }
     };
 
-    initializeAuth();
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (_event, nextSession) => {
+    supabase.auth
+      .getSession()
+      .then(({ data: { session: initialSession } }) => {
         if (!isMounted) return;
-        setSession(nextSession);
-        setUser(nextSession?.user ?? null);
+        void syncSessionAndRoles(initialSession, true);
+      })
+      .catch((err) => {
+        console.error('Error initializing auth:', err);
+        if (isMounted) setLoading(false);
+      });
 
-        if (nextSession?.user) {
-          const userRoles = await fetchUserRoles(nextSession.user.id);
-          if (isMounted) setRoles(userRoles);
-        } else {
-          setRoles([]);
-        }
-        setLoading(false);
-      }
-    );
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (!isMounted) return;
+      if (event === 'INITIAL_SESSION') return;
+      const shouldShowLoading = event === 'SIGNED_IN' || event === 'USER_UPDATED';
+      void syncSessionAndRoles(nextSession, shouldShowLoading);
+    });
 
     return () => {
       isMounted = false;
       subscription.unsubscribe();
     };
-  }, [fetchUserRoles]);
+  }, [fetchUserRoles, setRolesIfChanged]);
 
   const signIn = async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -131,7 +160,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await supabase.auth.signOut();
     setUser(null);
     setSession(null);
-    setRoles([]);
+    setRolesIfChanged([]);
   };
 
   const hasRole = (role: AppRole): boolean => roles.includes(role);
