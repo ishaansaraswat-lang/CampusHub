@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -82,6 +82,7 @@ const Auth = () => {
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [isStaffSignup, setIsStaffSignup] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   const { user, signIn, signUp } = useAuth();
@@ -219,7 +220,9 @@ const Auth = () => {
     }
 
     setIsLoading(true);
-    const { error } = await signUp(cleanEmail, cleanPassword, cleanName);
+    const { error } = await signUp(cleanEmail, cleanPassword, cleanName, {
+      account_type: isStaffSignup ? 'staff' : 'student',
+    });
     setIsLoading(false);
 
     if (error) {
@@ -247,8 +250,11 @@ const Auth = () => {
 
     toast({
       title: 'Account Created',
-      description: 'Your CampusHub account is ready.',
+      description: isStaffSignup
+        ? 'Your faculty/staff account is pending Super Admin role assignment.'
+        : 'Your CampusHub account is ready.',
     });
+    setIsStaffSignup(false);
     navigate('/dashboard', { replace: true });
   };
 
@@ -306,9 +312,10 @@ const Auth = () => {
             <Tabs
               value={activeTab}
               onValueChange={(val) => {
-                setActiveTab(val === 'signup' ? 'signup' : 'signin');
-                setPassword('');
-              }}
+                  setActiveTab(val === 'signup' ? 'signup' : 'signin');
+                  setPassword('');
+                  setIsStaffSignup(false);
+                }}
               className="w-full"
             >
               <TabsList className="grid h-11 w-full grid-cols-2 rounded-xl border border-[#6D28D9]/15 bg-[#6D28D9]/5 p-1">
@@ -385,11 +392,12 @@ const Auth = () => {
                     </div>
                   </div>
 
+
+
                   <Button
                     type="submit"
                     disabled={isLoading}
-                    className="mt-2 h-11 w-full rounded-xl bg-gradient-to-r from-[#0B193D] to-[#6D28D9] text-sm font-semibold text-white shadow-md transition hover:opacity-95"
-                  >
+                    className="mt-2 h-11 w-full rounded-xl bg-gradient-to-r from-[#0B193D] to-[#6D28D9] text-sm font-semibold text-white shadow-md transition hover:opacity-95">
                     {isLoading ? 'Signing In...' : 'Sign In'}
                   </Button>
                 </form>
@@ -512,6 +520,30 @@ const Auth = () => {
                           </li>
                         ))}
                       </ul>
+                    </div>
+                  </div>
+
+
+
+                  <div className="flex items-start space-x-2.5 rounded-xl border border-[#6D28D9]/20 bg-[#f8f9fd] p-3">
+                    <input
+                      id="staff-signup"
+                      type="checkbox"
+                      checked={isStaffSignup}
+                      onChange={(e) => setIsStaffSignup(e.target.checked)}
+                      disabled={isLoading}
+                      className="mt-0.5 h-4 w-4 cursor-pointer rounded border-[#6D28D9]/40 accent-[#6D28D9]"
+                    />
+                    <div className="space-y-0.5 leading-tight">
+                      <Label
+                        htmlFor="staff-signup"
+                        className="cursor-pointer text-sm font-medium text-[#0B193D]"
+                      >
+                        Registering as Faculty / Staff
+                      </Label>
+                      <p className="text-xs text-[#64748B]">
+                        Workspace stays locked until Super Admin assigns your role.
+                      </p>
                     </div>
                   </div>
 
