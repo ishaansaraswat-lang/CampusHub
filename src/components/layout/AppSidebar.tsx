@@ -25,7 +25,6 @@ import {
   Settings,
   LogOut,
   UserCircle,
-  ChevronUp,
   Trophy,
   FileText,
   Image,
@@ -33,69 +32,7 @@ import {
   BarChart3,
   UserRound,
 } from 'lucide-react';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 
-
-const filterStudentOnlyRecords = <T extends Record<string, any>>(items: T[]): T[] => {
-  if (!Array.isArray(items)) return [];
-
-  const nonStudentRoles = new Set([
-    'admin',
-    'super_admin',
-    'superadmin',
-    'event_admin',
-    'eventadmin',
-    'placement_cell',
-    'placementcell',
-    'staff',
-    'faculty',
-    'moderator',
-    'operator',
-  ]);
-
-  const hasRoleInfo = items.some((item) => {
-    const r =
-      item?.role ??
-      item?.user_role ??
-      item?.account_type ??
-      item?.profile?.role ??
-      (Array.isArray(item?.roles) ? item.roles[0] : undefined);
-    return typeof r === 'string' && r.trim().length > 0;
-  });
-
-  return items.filter((item) => {
-    const email = String(item?.email ?? item?.profiles?.email ?? '').toLowerCase();
-    if (
-      email.startsWith('superadmin@') ||
-      email.startsWith('admin@') ||
-      email.includes('+admin')
-    ) {
-      return false;
-    }
-
-    const rawRole =
-      item?.role ??
-      item?.user_role ??
-      item?.account_type ??
-      item?.profile?.role ??
-      (Array.isArray(item?.roles) ? item.roles[0] : '');
-
-    const normalizedRole = String(rawRole ?? '').trim().toLowerCase().replace(/[\s-]+/g, '_');
-
-    if (normalizedRole) {
-      if (nonStudentRoles.has(normalizedRole)) return false;
-      return normalizedRole === 'student';
-    }
-
-    // Agar role field bilkul available nahi hai, toh tabhi allow karein jab role metadata exist na karta ho
-    return !hasRoleInfo;
-  });
-};
 interface NavItem {
   title: string;
   url: string;
@@ -104,7 +41,7 @@ interface NavItem {
 
 export function AppSidebar() {
   const location = useLocation();
-  const { profile, signOut } = useAuth();
+  const { user, signOut } = useAuth();
 
   const {
     isStudent,
@@ -114,142 +51,55 @@ export function AppSidebar() {
     isSuperAdmin,
   } = useRole();
 
+  const displayName =
+    (typeof user?.user_metadata?.name === 'string' && user.user_metadata.name) ||
+    (typeof user?.user_metadata?.full_name === 'string' && user.user_metadata.full_name) ||
+    user?.email?.split('@')[0] ||
+    'User';
+  const displayEmail = user?.email || '';
+  const avatarUrl =
+    typeof user?.user_metadata?.avatar_url === 'string'
+      ? user.user_metadata.avatar_url
+      : undefined;
+
   const studentNav: NavItem[] = [
-    {
-      title: 'Dashboard',
-      url: '/dashboard',
-      icon: LayoutDashboard,
-    },
-    {
-      title: 'Events',
-      url: '/events',
-      icon: Calendar,
-    },
-    {
-      title: 'Placements',
-      url: '/placements',
-      icon: Briefcase,
-    },
-    {
-      title: 'Profile',
-      url: '/profile',
-      icon: UserCircle,
-    },
+    { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
+    { title: 'Events', url: '/events', icon: Calendar },
+    { title: 'Placements', url: '/placements', icon: Briefcase },
+    { title: 'Profile', url: '/profile', icon: UserCircle },
   ];
 
   const eventAdminNav: NavItem[] = [
-    {
-      title: 'Dashboard',
-      url: '/admin/dashboard',
-      icon: LayoutDashboard,
-    },
-    {
-      title: 'My Events',
-      url: '/admin/events',
-      icon: Calendar,
-    },
-    {
-      title: 'Registrations',
-      url: '/admin/registrations',
-      icon: Users,
-    },
-    {
-      title: 'Results',
-      url: '/admin/results',
-      icon: Trophy,
-    },
-    {
-      title: 'Gallery',
-      url: '/admin/gallery',
-      icon: Image,
-    },
+    { title: 'Dashboard', url: '/admin/dashboard', icon: LayoutDashboard },
+    { title: 'My Events', url: '/admin/events', icon: Calendar },
+    { title: 'Registrations', url: '/admin/registrations', icon: Users },
+    { title: 'Results', url: '/admin/results', icon: Trophy },
+    { title: 'Gallery', url: '/admin/gallery', icon: Image },
   ];
 
   const placementNav: NavItem[] = [
-    {
-      title: 'Dashboard',
-      url: '/placement-admin/dashboard',
-      icon: LayoutDashboard,
-    },
-    {
-      title: 'Companies',
-      url: '/placement-admin/companies',
-      icon: Building2,
-    },
-    {
-      title: 'Job Postings',
-      url: '/placement-admin/jobs',
-      icon: FileText,
-    },
-    {
-      title: 'Applications',
-      url: '/placement-admin/applications',
-      icon: ClipboardList,
-    },
-    {
-      title: 'Results',
-      url: '/placement-admin/results',
-      icon: Trophy,
-    },
-    {
-      title: 'Statistics',
-      url: '/placement-admin/statistics',
-      icon: BarChart3,
-    },
+    { title: 'Dashboard', url: '/placement-admin/dashboard', icon: LayoutDashboard },
+    { title: 'Companies', url: '/placement-admin/companies', icon: Building2 },
+    { title: 'Job Postings', url: '/placement-admin/jobs', icon: FileText },
+    { title: 'Applications', url: '/placement-admin/applications', icon: ClipboardList },
+    { title: 'Results', url: '/placement-admin/results', icon: Trophy },
+    { title: 'Statistics', url: '/placement-admin/statistics', icon: BarChart3 },
   ];
 
   const admissionsNav: NavItem[] = [
-    {
-      title: 'Dashboard',
-      url: '/dashboard',
-      icon: LayoutDashboard,
-    },
-    {
-      title: 'Manage Admissions',
-      url: '/admissions/manage',
-      icon: ClipboardList,
-    },
-    {
-      title: 'Admissions Analytics',
-      url: '/admissions/analytics',
-      icon: BarChart3,
-    },
-  ];  const superAdminNav: NavItem[] = [
-    {
-      title: 'Dashboard',
-      url: '/super-admin/dashboard',
-      icon: LayoutDashboard,
-    },
-    {
-      title: 'Events',
-      url: '/super-admin/events',
-      icon: Calendar,
-    },
-    {
-      title: 'Placement Overview',
-      url: '/super-admin/placement',
-      icon: Briefcase,
-    },
-    {
-      title: 'Admissions Overview',
-      url: '/super-admin/admissions',
-      icon: GraduationCap,
-    },
-    {
-      title: 'Users',
-      url: '/super-admin/users',
-      icon: Users,
-    },
-    {
-      title: 'Student 360',
-      url: '/super-admin/students',
-      icon: Users,
-    },
-    {
-      title: 'Settings',
-      url: '/super-admin/settings',
-      icon: Settings,
-    },
+    { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
+    { title: 'Manage Admissions', url: '/admissions/manage', icon: ClipboardList },
+    { title: 'Admissions Analytics', url: '/admissions/analytics', icon: BarChart3 },
+  ];
+
+  const superAdminNav: NavItem[] = [
+    { title: 'Dashboard', url: '/super-admin/dashboard', icon: LayoutDashboard },
+    { title: 'Events', url: '/super-admin/events', icon: Calendar },
+    { title: 'Placement Overview', url: '/super-admin/placement', icon: Briefcase },
+    { title: 'Admissions Overview', url: '/super-admin/admissions', icon: GraduationCap },
+    { title: 'Users', url: '/super-admin/users', icon: Users },
+    { title: 'Student 360', url: '/super-admin/students', icon: Users },
+    { title: 'Settings', url: '/super-admin/settings', icon: Settings },
   ];
 
   const renderNavGroup = (title: string, items: NavItem[]) => (
@@ -262,6 +112,7 @@ export function AppSidebar() {
         <SidebarMenu className="gap-1.5">
           {items.map((item) => {
             const active = location.pathname === item.url;
+            const Icon = item.icon || Users;
 
             return (
               <SidebarMenuItem key={item.url}>
@@ -275,7 +126,7 @@ export function AppSidebar() {
                   )}
                 >
                   <Link to={item.url}>
-                    <item.icon className="h-5 w-5" />
+                    <Icon className="h-5 w-5" />
                     <span>{item.title}</span>
                   </Link>
                 </SidebarMenuButton>
@@ -287,14 +138,14 @@ export function AppSidebar() {
     </SidebarGroup>
   );
 
-  const getInitials = (name: string) => {
-    return name
+  const getInitials = (name: string) =>
+    name
       .split(' ')
+      .filter(Boolean)
       .map((n) => n[0])
       .join('')
       .toUpperCase()
-      .slice(0, 2);
-  };
+      .slice(0, 2) || 'U';
 
   return (
     <Sidebar className="border-none bg-[#0B1220] text-white">
@@ -312,11 +163,8 @@ export function AppSidebar() {
 
       <SidebarContent className="bg-[#0B1220] px-3 py-4">
         {isStudent && renderNavGroup('Student', studentNav)}
-
         {isEventAdmin && renderNavGroup('Event Admin', eventAdminNav)}
-
         {isPlacementCell && renderNavGroup('Placement Cell', placementNav)}
-
         {isAdmissionsCell && renderNavGroup('Admissions Cell', admissionsNav)}
 
         {isAdmissionsCell && !isPlacementCell && (
@@ -336,6 +184,7 @@ export function AppSidebar() {
             </NavLink>
           </div>
         )}
+
         {isPlacementCell && (
           <div className="mx-2 mt-3 border-t border-white/10 pt-3">
             <NavLink
@@ -353,29 +202,28 @@ export function AppSidebar() {
             </NavLink>
           </div>
         )}
+
         {isSuperAdmin && renderNavGroup('Super Admin', superAdminNav)}
       </SidebarContent>
 
       <SidebarFooter className="bg-[#0B1220] border-t border-white/10 p-3">
         <SidebarMenu className="gap-1.5">
-                    <SidebarMenuItem>
+          <SidebarMenuItem>
             <SidebarMenuButton
               size="lg"
               className="h-auto cursor-default rounded-xl border border-white/10 bg-white/5 p-3 hover:bg-white/5"
             >
               <Avatar className="h-9 w-9 ring-2 ring-white/10">
-                <AvatarImage src={profile?.avatar_url || undefined} />
+                <AvatarImage src={avatarUrl} />
                 <AvatarFallback className="bg-gradient-to-r from-[#0B193D] to-[#6D28D9] text-white">
-                  {profile?.name ? getInitials(profile.name) : 'U'}
+                  {getInitials(displayName)}
                 </AvatarFallback>
               </Avatar>
 
               <div className="flex flex-1 flex-col text-left text-sm leading-tight">
-                <span className="truncate font-semibold">
-                  {profile?.name || 'User'}
-                </span>
+                <span className="truncate font-semibold">{displayName}</span>
                 <span className="truncate text-xs text-muted-foreground">
-                  {profile?.email}
+                  {displayEmail}
                 </span>
               </div>
             </SidebarMenuButton>
@@ -395,34 +243,3 @@ export function AppSidebar() {
     </Sidebar>
   );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

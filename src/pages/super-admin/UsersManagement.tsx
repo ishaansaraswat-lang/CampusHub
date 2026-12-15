@@ -211,7 +211,7 @@ export default function UsersManagement() {
         {/* Role summary */}
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           {ALL_ROLES.map((role) => {
-            const Icon = ROLE_STYLES[role].icon;
+            const Icon = ROLE_STYLES[role]?.icon || Users;
 
             return (
               <button
@@ -228,7 +228,7 @@ export default function UsersManagement() {
               >
                 <div className="flex items-center justify-between">
                   <div
-                    className={`rounded-xl p-2.5 ${ROLE_STYLES[role].badge}`}
+                    className={`rounded-xl p-2.5 ${ROLE_STYLES[role]?.badge || 'border-border bg-muted text-foreground'}`}
                   >
                     <Icon className="h-4 w-4" />
                   </div>
@@ -239,7 +239,7 @@ export default function UsersManagement() {
                 </div>
 
                 <p className="mt-3 text-sm font-semibold">
-                  {ROLE_LABELS[role]}
+                  {ROLE_LABELS[role] || role}
                 </p>
               </button>
             );
@@ -283,7 +283,7 @@ export default function UsersManagement() {
                 </DropdownMenuItem>
 
                 {ALL_ROLES.map((role) => {
-                  const Icon = ROLE_STYLES[role].icon;
+                  const Icon = ROLE_STYLES[role]?.icon || Users;
 
                   return (
                     <DropdownMenuItem
@@ -291,7 +291,7 @@ export default function UsersManagement() {
                       onClick={() => setRoleFilter(role)}
                     >
                       <Icon className="mr-2 h-4 w-4" />
-                      {ROLE_LABELS[role]}
+                      {ROLE_LABELS[role] || role}
                     </DropdownMenuItem>
                   );
                 })}
@@ -368,7 +368,7 @@ export default function UsersManagement() {
                         </DropdownMenuItem>
                       ) : (
                         getAvailableRolesToAdd(user.roles).map((role) => {
-                          const Icon = ROLE_STYLES[role].icon;
+                          const Icon = ROLE_STYLES[role]?.icon || Users;
 
                           return (
                             <DropdownMenuItem
@@ -383,7 +383,7 @@ export default function UsersManagement() {
                             >
                               <Icon className="mr-2 h-4 w-4" />
                               <Plus className="mr-1 h-3.5 w-3.5" />
-                              {ROLE_LABELS[role]}
+                              {ROLE_LABELS[role] || role}
                             </DropdownMenuItem>
                           );
                         })
@@ -426,13 +426,13 @@ export default function UsersManagement() {
                       </span>
                     ) : (
                       user.roles.map((role) => {
-                        const Icon = ROLE_STYLES[role].icon;
+                        const Icon = ROLE_STYLES[role]?.icon || Users;
 
                         return (
                           <Badge
                             key={role}
                             variant="outline"
-                            className={`${ROLE_STYLES[role].badge} cursor-pointer gap-1 rounded-lg px-2.5 py-1`}
+                            className={`${ROLE_STYLES[role]?.badge || 'border-border bg-muted text-foreground'} cursor-pointer gap-1 rounded-lg px-2.5 py-1`}
                             onClick={() =>
                               handleRemoveRole(
                                 user.user_id,
@@ -442,7 +442,7 @@ export default function UsersManagement() {
                             }
                           >
                             <Icon className="h-3 w-3" />
-                            {ROLE_LABELS[role]}
+                            {ROLE_LABELS[role] || role}
                             <X className="ml-0.5 h-3 w-3" />
                           </Badge>
                         );
@@ -520,4 +520,5 @@ export default function UsersManagement() {
     </MainLayout>
   );
 }
+
 
