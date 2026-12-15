@@ -1,4 +1,4 @@
-﻿import { useState, useRef } from 'react';
+﻿import { useState, useRef, useEffect } from 'react';
 import { MainLayout } from '@/components/layout/MainLayout';
 import { useAuth } from '@/contexts/AuthContext';
 import {
@@ -76,6 +76,20 @@ export default function Profile() {
     cgpa: profile?.cgpa?.toString() || '',
   });
 
+  useEffect(() => {
+    if (!profile) return;
+    setFormData({
+      name: profile.name || '',
+      student_id: profile.student_id || '',
+      employee_id: profile.employee_id || '',
+      designation: profile.designation || '',
+      department: profile.department || '',
+      year: profile.year?.toString() || '',
+      phone: profile.phone || '',
+      cgpa: profile.cgpa?.toString() || '',
+    });
+  }, [profile]);
+
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
@@ -85,19 +99,10 @@ export default function Profile() {
 
     updateProfile.mutate({
       name: formData.name,
+      employee_id: formData.employee_id || null,
+      designation: formData.designation || null,
       phone: formData.phone || null,
       department: formData.department || null,
-
-      ...(isStudent
-        ? {
-            student_id: formData.student_id || null,
-            year: formData.year ? parseInt(formData.year) : null,
-            cgpa: formData.cgpa ? parseFloat(formData.cgpa) : null,
-          }
-        : {
-            employee_id: formData.employee_id || null,
-            designation: formData.designation || null,
-          }),
     });
   };
 
@@ -669,4 +674,6 @@ export default function Profile() {
     </MainLayout>
   );
 }
+
+
 
