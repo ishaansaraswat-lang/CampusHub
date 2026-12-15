@@ -30,8 +30,10 @@ export function useUpdateProfile() {
     },
     onSuccess: async () => {
       toast({ title: 'Profile updated successfully!' });
-      if (typeof refreshProfile === 'function') { await refreshProfile(); }
-      queryClient.invalidateQueries({ queryKey: ['profile'] });
+      if (typeof refreshProfile === 'function') {
+        await refreshProfile();
+      }
+      await queryClient.invalidateQueries({ queryKey: ['profile'] });
     },
     onError: (error: Error) => {
       toast({
@@ -82,7 +84,7 @@ export function useUploadAvatar() {
     },
     onSuccess: async () => {
       toast({ title: 'Avatar uploaded successfully!' });
-      if (typeof refreshProfile === 'function') { await refreshProfile(); }
+      if (typeof refreshProfile === 'function') { refreshProfile(); }
       queryClient.invalidateQueries({ queryKey: ['profile'] });
     },
     onError: (error: Error) => {
@@ -119,7 +121,6 @@ export function useMyEventRegistrations() {
               slug,
               banner_url
             )
-          )
         `)
         .eq('user_id', user.id)
         .order('created_at', { ascending: false });
@@ -155,7 +156,6 @@ export function useMyPlacementApplications() {
               name,
               logo_url
             )
-          )
         `)
         .eq('user_id', user.id)
         .order('created_at', { ascending: false });
@@ -166,4 +166,8 @@ export function useMyPlacementApplications() {
     enabled: !!user,
   });
 }
+
+
+
+
 
