@@ -1,11 +1,10 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+﻿import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import type { Tables } from '@/integrations/supabase/types';
 import type { AppRole } from '@/types/database';
 
 type Profile = Tables<'profiles'>;
-type UserRole = Tables<'user_roles'>;
 
 export interface UserWithRoles extends Profile {
   roles: AppRole[];
@@ -16,7 +15,6 @@ export function useAllUsers() {
   return useQuery({
     queryKey: ['allUsers'],
     queryFn: async () => {
-      // Fetch all profiles
       const { data: profiles, error: profilesError } = await supabase
         .from('profiles')
         .select('*')
@@ -24,14 +22,12 @@ export function useAllUsers() {
 
       if (profilesError) throw profilesError;
 
-      // Fetch all roles
       const { data: roles, error: rolesError } = await supabase
         .from('user_roles')
         .select('*');
 
       if (rolesError) throw rolesError;
 
-      // Combine profiles with their roles
       const usersWithRoles: UserWithRoles[] = (profiles || []).map((profile) => ({
         ...profile,
         roles: (roles || [])
@@ -44,7 +40,7 @@ export function useAllUsers() {
   });
 }
 
-// Add role to user
+// Add role to user (and auto-clear pending_staff when a non-pending role is assigned)
 export function useAddRole() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -58,6 +54,17 @@ export function useAddRole() {
         .single();
 
       if (error) throw error;
+
+      if (role !== 'pending_staff') {
+        const { error: pendingError } = await supabase
+          .from('user_roles')
+          .delete()
+          .eq('user_id', userId)
+          .eq('role', 'pending_staff');
+
+        if (pendingError) throw pendingError;
+      }
+
       return data;
     },
     onSuccess: () => {
