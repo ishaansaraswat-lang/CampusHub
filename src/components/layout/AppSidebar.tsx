@@ -100,6 +100,7 @@ export function AppSidebar() {
     { title: 'Users', url: '/super-admin/users', icon: Users },
     { title: 'Student 360', url: '/super-admin/students', icon: Users },
     { title: 'Settings', url: '/super-admin/settings', icon: Settings },
+    { title: 'Profile', url: '/profile', icon: UserRound },
   ];
 
   const renderNavGroup = (title: string, items: NavItem[]) => (
@@ -243,3 +244,4 @@ export function AppSidebar() {
     </Sidebar>
   );
 }
+
