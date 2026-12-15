@@ -1,4 +1,4 @@
-export type AppRole = 'student' | 'event_admin' | 'placement_cell' | 'super_admin';
+export type AppRole = 'pending_staff' | 'student' | 'event_admin' | 'placement_cell' | 'super_admin';
 
 export type EventStatus = 'draft' | 'upcoming' | 'active' | 'completed' | 'cancelled';
 

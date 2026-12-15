@@ -1,11 +1,11 @@
-﻿import { useMemo, useState } from 'react';
-import { MainLayout } from '@/components/layout/MainLayout';
-import { useAllUsers, useAddRole, useRemoveRole } from '@/hooks/useUserManagement';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import {
+﻿import { Clock, useMemo, useState } from 'react';
+import { Clock, MainLayout } from '@/components/layout/MainLayout';
+import { Clock, useAllUsers, useAddRole, useRemoveRole } from '@/hooks/useUserManagement';
+import { Clock, Input } from '@/components/ui/input';
+import { Clock, Button } from '@/components/ui/button';
+import { Clock, Badge } from '@/components/ui/badge';
+import { Clock, Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Clock,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -13,7 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuLabel,
 } from '@/components/ui/dropdown-menu';
-import {
+import { Clock,
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
@@ -23,7 +23,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import {
+import { Clock,
   Search,
   MoreHorizontal,
   Plus,
@@ -39,6 +39,7 @@ import {
 import type { AppRole } from '@/types/database';
 
 const ALL_ROLES: AppRole[] = [
+  'pending_staff',
   'student',
   'event_admin',
   'placement_cell',
@@ -47,6 +48,7 @@ const ALL_ROLES: AppRole[] = [
 ];
 
 const ROLE_LABELS: Record<AppRole, string> = {
+  pending_staff: 'Pending Staff',
   student: 'Student',
   event_admin: 'Event Admin',
   placement_cell: 'Placement Admin',
@@ -58,6 +60,10 @@ const ROLE_STYLES: Record<
   AppRole,
   { badge: string; icon: typeof Users }
 > = {
+  pending_staff: {
+    badge: 'border-amber-200 bg-amber-50 text-amber-700',
+    icon: Clock,
+  },
   student: {
     badge: 'border-blue-200 bg-[#6D28D9]/10 text-blue-700',
     icon: UserRound,

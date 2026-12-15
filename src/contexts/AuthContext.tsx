@@ -1,18 +1,24 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+﻿import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
-import type { Profile, AppRole } from '@/types/database';
+import type { AppRole } from '@/types/database';
 
 interface AuthContextType {
   user: User | null;
   session: Session | null;
-  profile: Profile | null;
   roles: AppRole[];
   loading: boolean;
-  signUp: (email: string, password: string, name: string) => Promise<{ error: Error | null }>;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
+  signUp: (
+    email: string,
+    password: string,
+    name?: string,
+    metadata?: Record<string, unknown>
+  ) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
-  refreshProfile: () => Promise<void>;
+  hasRole: (role: AppRole) => boolean;
+  hasAnyRole: (roles: AppRole[]) => boolean;
+  refreshRoles: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -20,127 +26,131 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
-  const [profile, setProfile] = useState<Profile | null>(null);
   const [roles, setRoles] = useState<AppRole[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const fetchUserData = async (userId: string) => {
+  const fetchUserRoles = useCallback(async (userId: string): Promise<AppRole[]> => {
     try {
-      // Fetch profile
-      const { data: profileData } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('user_id', userId)
-        .single();
-
-      if (profileData) {
-        setProfile(profileData as Profile);
-      }
-
-      // Fetch roles
-      const { data: rolesData } = await supabase
+      const { data, error } = await supabase
         .from('user_roles')
         .select('role')
         .eq('user_id', userId);
 
-      if (rolesData) {
-        setRoles(rolesData.map((r) => r.role as AppRole));
+      if (error) {
+        console.error('Error fetching user roles:', error);
+        return [];
       }
-    } catch (error) {
-      console.error('Error fetching user data:', error);
+
+      return (data || []).map((r) => r.role as AppRole);
+    } catch (err) {
+      console.error('Error fetching user roles:', err);
+      return [];
     }
-  };
+  }, []);
+
+  const refreshRoles = useCallback(async () => {
+    if (user) {
+      const userRoles = await fetchUserRoles(user.id);
+      setRoles(userRoles);
+    }
+  }, [user, fetchUserRoles]);
 
   useEffect(() => {
-    // Set up auth state listener FIRST
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, currentSession) => {
-        setSession(currentSession);
-        setUser(currentSession?.user ?? null);
+    let isMounted = true;
 
-        if (currentSession?.user) {
-          // Keep loading=true until roles/profile arrive so UI doesn't render
-          // role-gated chrome (sidebar groups, role-specific dashboards) empty.
-          setLoading(true);
-          setTimeout(() => {
-            fetchUserData(currentSession.user.id).finally(() => setLoading(false));
-          }, 0);
+    const initializeAuth = async () => {
+      try {
+        const { data: { session: initialSession } } = await supabase.auth.getSession();
+        if (!isMounted) return;
+
+        setSession(initialSession);
+        setUser(initialSession?.user ?? null);
+
+        if (initialSession?.user) {
+          const userRoles = await fetchUserRoles(initialSession.user.id);
+          if (isMounted) setRoles(userRoles);
         } else {
-          setProfile(null);
           setRoles([]);
-          setLoading(false);
         }
+      } catch (err) {
+        console.error('Error initializing auth:', err);
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    };
 
-        if (event === 'SIGNED_OUT') {
-          setProfile(null);
+    initializeAuth();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      async (_event, nextSession) => {
+        if (!isMounted) return;
+        setSession(nextSession);
+        setUser(nextSession?.user ?? null);
+
+        if (nextSession?.user) {
+          const userRoles = await fetchUserRoles(nextSession.user.id);
+          if (isMounted) setRoles(userRoles);
+        } else {
           setRoles([]);
         }
+        setLoading(false);
       }
     );
 
-    // THEN check for existing session
-    supabase.auth.getSession().then(({ data: { session: existingSession } }) => {
-      setSession(existingSession);
-      setUser(existingSession?.user ?? null);
+    return () => {
+      isMounted = false;
+      subscription.unsubscribe();
+    };
+  }, [fetchUserRoles]);
 
-      if (existingSession?.user) {
-        fetchUserData(existingSession.user.id).finally(() => setLoading(false));
-      } else {
-        setLoading(false);
-      }
-    });
+  const signIn = async (email: string, password: string) => {
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    return { error: error ? new Error(error.message) : null };
+  };
 
-    return () => subscription.unsubscribe();
-  }, []);
-
-  const signUp = async (email: string, password: string, name: string) => {
-    const redirectUrl = `${window.location.origin}/`;
-    
+  const signUp = async (
+    email: string,
+    password: string,
+    name?: string,
+    metadata?: Record<string, unknown>
+  ) => {
     const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        emailRedirectTo: redirectUrl,
         data: {
-          name,
+          ...(metadata || {}),
+          ...(name ? { name } : {}),
         },
       },
     });
-
-    return { error: error as Error | null };
-  };
-
-  const signIn = async (email: string, password: string) => {
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
-    return { error: error as Error | null };
+    return { error: error ? new Error(error.message) : null };
   };
 
   const signOut = async () => {
     await supabase.auth.signOut();
+    setUser(null);
+    setSession(null);
+    setRoles([]);
   };
 
-  const refreshProfile = async () => {
-    if (user) {
-      await fetchUserData(user.id);
-    }
-  };
+  const hasRole = (role: AppRole): boolean => roles.includes(role);
+  const hasAnyRole = (checkRoles: AppRole[]): boolean =>
+    checkRoles.some((r) => roles.includes(r));
 
   return (
     <AuthContext.Provider
       value={{
         user,
         session,
-        profile,
         roles,
         loading,
-        signUp,
         signIn,
+        signUp,
         signOut,
-        refreshProfile,
+        hasRole,
+        hasAnyRole,
+        refreshRoles,
       }}
     >
       {children}
@@ -149,9 +159,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useAuth() {
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
-  return context;
+  const ctx = useContext(AuthContext);
+  if (!ctx) throw new Error('useAuth must be used within an AuthProvider');
+  return ctx;
 }

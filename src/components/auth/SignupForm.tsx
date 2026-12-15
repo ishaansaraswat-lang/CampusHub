@@ -1,28 +1,33 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Checkbox } from '@/components/ui/checkbox';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Mail, Lock, User } from 'lucide-react';
 import { z } from 'zod';
 
-const signupSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters').max(100, 'Name is too long'),
-  email: z.string().email('Please enter a valid email address'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
-  confirmPassword: z.string(),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords don't match",
-  path: ['confirmPassword'],
-});
+const signupSchema = z
+  .object({
+    name: z.string().min(2, 'Name must be at least 2 characters').max(100, 'Name is too long'),
+    email: z.string().email('Please enter a valid email address'),
+    password: z.string().min(6, 'Password must be at least 6 characters'),
+    confirmPassword: z.string(),
+    isStaff: z.boolean().optional(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ['confirmPassword'],
+  });
 
 export function SignupForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [isStaff, setIsStaff] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<{
     name?: string;
@@ -38,8 +43,13 @@ export function SignupForm() {
     e.preventDefault();
     setErrors({});
 
-    // Validate input
-    const result = signupSchema.safeParse({ name, email, password, confirmPassword });
+    const result = signupSchema.safeParse({
+      name,
+      email,
+      password,
+      confirmPassword,
+      isStaff,
+    });
     if (!result.success) {
       const fieldErrors: typeof errors = {};
       result.error.errors.forEach((err) => {
@@ -52,7 +62,9 @@ export function SignupForm() {
 
     setLoading(true);
 
-    const { error } = await signUp(email, password, name);
+    const { error } = await signUp(email, password, name, {
+      account_type: isStaff ? 'staff' : 'student',
+    });
 
     if (error) {
       let message = 'Failed to create account. Please try again.';
@@ -74,7 +86,9 @@ export function SignupForm() {
 
     toast({
       title: 'Account created!',
-      description: 'Welcome aboard! You can now access all features.',
+      description: isStaff
+        ? 'Your faculty/staff account is pending Super Admin role assignment.'
+        : 'Welcome aboard! You can now access all features.',
     });
 
     navigate('/dashboard');
@@ -96,9 +110,7 @@ export function SignupForm() {
             disabled={loading}
           />
         </div>
-        {errors.name && (
-          <p className="text-sm text-destructive">{errors.name}</p>
-        )}
+        {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
       </div>
 
       <div className="space-y-2">
@@ -115,9 +127,7 @@ export function SignupForm() {
             disabled={loading}
           />
         </div>
-        {errors.email && (
-          <p className="text-sm text-destructive">{errors.email}</p>
-        )}
+        {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
       </div>
 
       <div className="space-y-2">
@@ -134,9 +144,7 @@ export function SignupForm() {
             disabled={loading}
           />
         </div>
-        {errors.password && (
-          <p className="text-sm text-destructive">{errors.password}</p>
-        )}
+        {errors.password && <p className="text-sm text-destructive">{errors.password}</p>}
       </div>
 
       <div className="space-y-2">
@@ -156,6 +164,24 @@ export function SignupForm() {
         {errors.confirmPassword && (
           <p className="text-sm text-destructive">{errors.confirmPassword}</p>
         )}
+      </div>
+
+      <div className="flex items-start space-x-2.5 rounded-xl border border-border/70 bg-muted/40 p-3">
+        <Checkbox
+          id="staff-signup"
+          checked={isStaff}
+          onCheckedChange={(checked) => setIsStaff(checked === true)}
+          disabled={loading}
+          className="mt-0.5"
+        />
+        <div className="space-y-0.5 leading-tight">
+          <Label htmlFor="staff-signup" className="cursor-pointer text-sm font-medium">
+            Registering as Faculty / Staff
+          </Label>
+          <p className="text-xs text-muted-foreground">
+            Your workspace stays locked until Super Admin assigns your role.
+          </p>
+        </div>
       </div>
 
       <Button type="submit" className="w-full" disabled={loading}>
